@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#e3e7e2" />
+  <meta name="description" content="Jyotier Vithalani — software engineering, competitive programming, and human-centred product work." />
+  <meta property="og:title" content="Jyotier Vithalani — Immersive Portfolio" />
+  <meta property="og:description" content="An interactive portfolio for a software engineer and competitive programmer." />
+  <title>Jyotier Vithalani — Software Engineer</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="preloader" id="preloader" aria-live="polite">
+    <div class="preloader__mark">JV<span></span></div>
+    <div class="preloader__copy">
+      <span>Loading the system</span>
+      <strong id="loaderNumber">00</strong>
+    </div>
+    <div class="preloader__line"><i id="loaderLine"></i></div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <a class="wordmark" href="#experience" data-jump="0" aria-label="Go to the beginning">
+      <span>Jyotier Vithalani</span><small>Software Engineer</small>
+    </a>
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <button type="button" data-jump="0">Profile</button>
+      <button type="button" data-jump="1">Projects</button>
+      <button type="button" data-jump="4">Achievements</button>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="resume-link" href="Jyotier_Vithalani_Resume.pdf" target="_blank" rel="noreferrer">Résumé <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu"><span>Menu</span><i></i></button>
+  </header>
+
+  <aside class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu__top"><span>Navigate</span><button id="menuClose" type="button">Close ×</button></div>
+    <button type="button" data-jump="0">Profile <b>01</b></button>
+    <button type="button" data-jump="1">Projects <b>02</b></button>
+    <button type="button" data-jump="4">Achievements <b>03</b></button>
+    <a href="#contact">Contact <b>04</b></a>
+    <a href="Jyotier_Vithalani_Resume.pdf" target="_blank" rel="noreferrer">Open résumé <b>↗</b></a>
+  </aside>
+
+  <main>
+    <section class="experience" id="experience" aria-label="Scroll-driven portfolio experience">
+      <div class="stage" id="stage">
+        <canvas id="inkCanvas" class="ink-canvas" aria-hidden="true"></canvas>
+        <canvas id="threeCanvas" class="three-canvas" aria-hidden="true"></canvas>
+        <div class="grain" aria-hidden="true"></div>
+        <div class="ambient ambient--one" aria-hidden="true"></div>
+        <div class="ambient ambient--two" aria-hidden="true"></div>
+
+        <article class="scene scene--hero" data-index="0" data-case="profile">
+          <div class="scene-copy">
+            <p class="scene-kicker split-lines">Computer science · Ahmedabad</p>
+            <h1 class="scene-title split-lines">
+              <span>I build at the edge</span>
+              <span>of algorithms, security</span>
+              <span>and human-centred software.</span>
+            </h1>
+            <p class="scene-note split-lines">B.Tech CSE at Ahmedabad University · Expected 2028</p>
+          </div>
+          <button class="art js-art" type="button" data-asset="assets/hero-tree.svg" data-case="profile" aria-label="Hold to open profile">
+            <span class="art__slices" aria-hidden="true"></span>
+            <span class="art__detail"><img src="assets/hero-tree.svg" alt="An original watercolor-style algorithm tree with circuit branches and a terminal window" /></span>
+            <span class="art__hold"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"></circle></svg><b>hold</b></span>
+          </button>
+          <button class="open-case" type="button" data-open-case="profile"><i></i> Open profile</button>
+        </article>
+
+        <article class="scene scene--security" data-index="1" data-case="scamshield">
+          <div class="scene-copy">
+            <p class="scene-kicker split-lines">Selected project · Cybersecurity</p>
+            <h2 class="scene-title split-lines">
+              <span>Before a suspicious link</span>
+              <span>becomes an incident,</span>
+              <span>I make its signals visible.</span>
+            </h2>
+            <p class="scene-note split-lines">ScamShield · Python · Django · Tailwind CSS</p>
+          </div>
+          <button class="art js-art" type="button" data-asset="assets/scamshield.svg" data-case="scamshield" aria-label="Hold to open the ScamShield case study">
+            <span class="art__slices" aria-hidden="true"></span>
+            <span class="art__detail"><img src="assets/scamshield.svg" alt="An original watercolor-style cybersecurity shield with risk signals and scanning rings" /></span>
+            <span class="art__hold"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"></circle></svg><b>hold</b></span>
+          </button>
+          <button class="open-case" type="button" data-open-case="scamshield"><i></i> Open project</button>
+        </article>
+
+        <article class="scene scene--health" data-index="2" data-case="swasthya">
+          <div class="scene-copy">
+            <p class="scene-kicker split-lines">Selected project · Health technology</p>
+            <h2 class="scene-title split-lines">
+              <span>Good software does not</span>
+              <span>just answer. It asks</span>
+              <span>the right next question.</span>
+            </h2>
+            <p class="scene-note split-lines">SwasthyaSaathi · Rule-based triage · Hackathon 3rd place</p>
+          </div>
+          <button class="art js-art" type="button" data-asset="assets/swasthya.svg" data-case="swasthya" aria-label="Hold to open the SwasthyaSaathi case study">
+            <span class="art__slices" aria-hidden="true"></span>
+            <span class="art__detail"><img src="assets/swasthya.svg" alt="An original watercolor-style healthcare system with a pulse line, heart, and triage nodes" /></span>
+            <span class="art__hold"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"></circle></svg><b>hold</b></span>
+          </button>
+          <button class="open-case" type="button" data-open-case="swasthya"><i></i> Open project</button>
+        </article>
+
+        <article class="scene scene--commerce" data-index="3" data-case="commerce">
+          <div class="scene-copy">
+            <p class="scene-kicker split-lines">Selected project · Product interface</p>
+            <h2 class="scene-title split-lines">
+              <span>Interfaces should feel simple</span>
+              <span>even when the system</span>
+              <span>behind them is not.</span>
+            </h2>
+            <p class="scene-note split-lines">Gandhi Brothers · Responsive e-commerce · Vercel</p>
+          </div>
+          <button class="art js-art" type="button" data-asset="assets/commerce.svg" data-case="commerce" aria-label="Hold to open the Gandhi Brothers case study">
+            <span class="art__slices" aria-hidden="true"></span>
+            <span class="art__detail"><img src="assets/commerce.svg" alt="An original watercolor-style browser interface with responsive product cards" /></span>
+            <span class="art__hold"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"></circle></svg><b>hold</b></span>
+          </button>
+          <button class="open-case" type="button" data-open-case="commerce"><i></i> Open project</button>
+        </article>
+
+        <article class="scene scene--achievement" data-index="4" data-case="achievement">
+          <div class="scene-copy">
+            <p class="scene-kicker split-lines">Competitive programming · Leadership</p>
+            <h2 class="scene-title split-lines">
+              <span>1,500+ problems taught me</span>
+              <span>to stay calm</span>
+              <span>inside complexity.</span>
+            </h2>
+            <p class="scene-note split-lines">Codeforces Pupil · LeetCode 1600+ · Programming Club Secretary</p>
+          </div>
+          <button class="art js-art" type="button" data-asset="assets/achievement.svg" data-case="achievement" aria-label="Hold to open achievements">
+            <span class="art__slices" aria-hidden="true"></span>
+            <span class="art__detail"><img src="assets/achievement.svg" alt="An original watercolor-style mountain route showing programming milestones" /></span>
+            <span class="art__hold"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"></circle></svg><b>hold</b></span>
+          </button>
+          <button class="open-case" type="button" data-open-case="achievement"><i></i> Open achievements</button>
+        </article>
+
+        <div class="scroll-hint" id="scrollHint"><span>Scroll to explore</span><i></i></div>
+        <div class="experience-counter" aria-hidden="true"><b id="sceneNumber">01</b><span><i id="sceneProgress"></i></span><small>05</small></div>
+        <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false"><span>Sound</span><i></i><i></i><i></i></button>
+      </div>
+    </section>
+
+    <section class="portfolio-body" id="portfolio">
+      <div class="body-particles" aria-hidden="true"></div>
+      <div class="body-intro reveal">
+        <p class="eyebrow">The profile behind the experience</p>
+        <h2>Software engineering shaped by competitive programming discipline and product empathy.</h2>
+        <div class="body-intro__meta">
+          <p>I am a Computer Science and Engineering student at Ahmedabad University, building practical products across cybersecurity, healthcare, and responsive web experiences.</p>
+          <a href="mailto:jyotier.v@ahduni.edu.in">Start a conversation <span>↗</span></a>
+        </div>
+      </div>
+
+      <section class="numbers" aria-label="Key statistics">
+        <article class="reveal"><strong>1500+</strong><span>problems solved</span></article>
+        <article class="reveal"><strong>3</strong><span>featured products</span></article>
+        <article class="reveal"><strong>2×</strong><span>competition winner</span></article>
+        <article class="reveal"><strong>2028</strong><span>expected graduation</span></article>
+      </section>
+
+      <section class="work-list" id="work" aria-labelledby="work-title">
+        <div class="section-heading reveal"><p class="eyebrow">Selected work</p><h2 id="work-title">Projects built to make complicated decisions clearer.</h2></div>
+        <a class="work-row reveal" href="https://github.com/usp13/ScamShield-CyberSecurity" target="_blank" rel="noreferrer">
+          <span>01</span><div><h3>ScamShield</h3><p>Cybersecurity screening for URLs, phishing text, QR payloads, and IP threat signals.</p></div><em>Python · Django</em><b>↗</b>
+        </a>
+        <a class="work-row reveal" href="https://github.com/Jyotier2006/SwasthyaSaathi" target="_blank" rel="noreferrer">
+          <span>02</span><div><h3>SwasthyaSaathi</h3><p>Symptom-based triage with severity guidance, follow-up questions, and red-flag escalation.</p></div><em>Python · Rules engine</em><b>↗</b>
+        </a>
+        <a class="work-row reveal" href="https://github.com/Jyotier2006/gandhi-brothers" target="_blank" rel="noreferrer">
+          <span>03</span><div><h3>Gandhi Brothers</h3><p>A responsive Ayurvedic commerce interface with reusable UI sections and product discovery.</p></div><em>Tailwind CSS · Vercel</em><b>↗</b>
+        </a>
+      </section>
+
+      <section class="profile-grid" aria-label="Skills and education">
+        <article class="profile-panel profile-panel--large reveal">
+          <p class="eyebrow">Education</p>
+          <h3>Ahmedabad University</h3>
+          <p>B.Tech in Computer Science and Engineering · Ahmedabad, India</p>
+          <div class="timeline">
+            <div class="timeline-item">
+              <time>2024 – Present</time>
+              <h4>B.Tech Computer Science</h4>
+              <p>Core focus on algorithms, data structures, systems programming, and software engineering principles.</p>
+            </div>
+            <div class="timeline-item">
+              <time>2026 – Present</time>
+              <h4>Secretary, Programming Club</h4>
+              <p>Running contests, coding sessions, and technical outreach events for the university community.</p>
+            </div>
+            <div class="timeline-item">
+              <time>2026</time>
+              <h4>PDEU Atrix Hackathon · 3rd Place</h4>
+              <p>SwasthyaSaathi — rule-based healthcare triage tool built to guide symptom-based decisions.</p>
+            </div>
+          </div>
+          <div><span>CGPA</span><strong>3.33 / 4.0</strong></div>
+          <div><span>Expected Graduation</span><strong>2028</strong></div>
+        </article>
+        <article class="profile-panel reveal">
+          <p class="eyebrow">Languages</p>
+          <h3>C++<br>Python<br>SQL</h3>
+          <div class="panel-skills">
+            <div class="skill-bar"><div class="skill-bar__label">C++ <span>Advanced</span></div><div class="skill-bar__track"><div class="skill-bar__fill" style="--skill-pct:88%"></div></div></div>
+            <div class="skill-bar"><div class="skill-bar__label">Python <span>Proficient</span></div><div class="skill-bar__track"><div class="skill-bar__fill" style="--skill-pct:82%"></div></div></div>
+            <div class="skill-bar"><div class="skill-bar__label">SQL <span>Intermediate</span></div><div class="skill-bar__track"><div class="skill-bar__fill" style="--skill-pct:65%"></div></div></div>
+          </div>
+        </article>
+        <article class="profile-panel reveal">
+          <p class="eyebrow">Frameworks</p>
+          <h3>Django<br>Streamlit<br>Pandas</h3>
+          <div class="panel-skills">
+            <div class="skill-bar"><div class="skill-bar__label">Django <span>Proficient</span></div><div class="skill-bar__track"><div class="skill-bar__fill" style="--skill-pct:75%"></div></div></div>
+            <div class="skill-bar"><div class="skill-bar__label">Streamlit <span>Proficient</span></div><div class="skill-bar__track"><div class="skill-bar__fill" style="--skill-pct:80%"></div></div></div>
+            <div class="skill-bar"><div class="skill-bar__label">Pandas · NumPy <span>Intermediate</span></div><div class="skill-bar__track"><div class="skill-bar__fill" style="--skill-pct:70%"></div></div></div>
+          </div>
+        </article>
+        <article class="profile-panel reveal">
+          <p class="eyebrow">Web & Tools</p>
+          <h3>Tailwind<br>Git · Linux<br>HTML · CSS</h3>
+          <div class="panel-skills">
+            <div class="skill-bar"><div class="skill-bar__label">Tailwind CSS <span>Advanced</span></div><div class="skill-bar__track"><div class="skill-bar__fill" style="--skill-pct:85%"></div></div></div>
+            <div class="skill-bar"><div class="skill-bar__label">Git · Linux <span>Proficient</span></div><div class="skill-bar__track"><div class="skill-bar__fill" style="--skill-pct:78%"></div></div></div>
+            <div class="skill-bar"><div class="skill-bar__label">HTML · CSS <span>Advanced</span></div><div class="skill-bar__track"><div class="skill-bar__fill" style="--skill-pct:87%"></div></div></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="awards" aria-labelledby="awards-title">
+        <div class="section-heading reveal"><p class="eyebrow">Achievements</p><h2 id="awards-title">Evidence of consistency, not just a list of badges.</h2></div>
+        <div class="awards__grid">
+          <article class="reveal"><span>01</span><h3>Winner</h3><p>Algo Rush DSA Competition · IITRAM</p><em class="award-badge">Algorithm Design</em></article>
+          <article class="reveal"><span>02</span><h3>Winner</h3><p>Hack and Swap · Ahmedabad University</p><em class="award-badge">Competitive Coding</em></article>
+          <article class="reveal"><span>03</span><h3>Runner-up</h3><p>Clash of Codes · Ahmedabad University</p><em class="award-badge">Speed Coding</em></article>
+          <article class="reveal"><span>04</span><h3>3rd Place</h3><p>PDEU Atrix Hackathon 2026 · SwasthyaSaathi</p><em class="award-badge">Health Technology</em></article>
+        </div>
+      </section>
+
+      <section class="leadership reveal">
+        <div><p class="eyebrow">Leadership</p><h2>Secretary, Programming Club</h2></div>
+        <div><p>Ahmedabad University · 2026 – Present</p><p>Coordinating coding sessions, contests, technical events, participant outreach, and execution for the university programming community.</p></div>
+      </section>
+
+      <section class="contact" id="contact">
+        <p class="eyebrow reveal">Available for software engineering internships</p>
+        <h2 class="reveal">Let’s build something difficult—and make it feel simple.</h2>
+        <a class="contact-email reveal" href="mailto:jyotier.v@ahduni.edu.in">jyotier.v@ahduni.edu.in <span>↗</span></a>
+        <div class="contact-cards reveal">
+          <a class="contact-card" href="https://www.linkedin.com/in/jyotier-vithlani-187973334/" target="_blank" rel="noreferrer">
+            <span class="contact-card__label">Professional network</span>
+            <h4>LinkedIn</h4>
+            <p>Professional profile, connections, and career updates</p>
+            <span class="arrow">↗</span>
+          </a>
+          <a class="contact-card" href="https://github.com/Jyotier2006" target="_blank" rel="noreferrer">
+            <span class="contact-card__label">Source code</span>
+            <h4>GitHub</h4>
+            <p>Open-source projects, repositories, and contributions</p>
+            <span class="arrow">↗</span>
+          </a>
+          <a class="contact-card" href="https://codeforces.com/profile/Jyotier" target="_blank" rel="noreferrer">
+            <span class="contact-card__label">Rating 1333 · Pupil</span>
+            <h4>Codeforces</h4>
+            <p>Competitive programming contest history and solutions</p>
+            <span class="arrow">↗</span>
+          </a>
+          <a class="contact-card" href="https://leetcode.com/u/Jyotier/" target="_blank" rel="noreferrer">
+            <span class="contact-card__label">Rating 1600+</span>
+            <h4>LeetCode</h4>
+            <p>Algorithm and data structure problem-solving record</p>
+            <span class="arrow">↗</span>
+          </a>
+          <a class="contact-card" href="https://www.codechef.com/users/jyotier" target="_blank" rel="noreferrer">
+            <span class="contact-card__label">Rating 1576</span>
+            <h4>CodeChef</h4>
+            <p>Long and short competitive coding contest history</p>
+            <span class="arrow">↗</span>
+          </a>
+          <a class="contact-card" href="Jyotier_Vithalani_Resume.pdf" target="_blank" rel="noreferrer">
+            <span class="contact-card__label">Full CV · PDF</span>
+            <h4>Résumé</h4>
+            <p>Education, projects, skills, and achievements — download</p>
+            <span class="arrow">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div><strong>Jyotier Vithalani</strong><span>Ahmedabad, India</span></div>
+        <button type="button" data-jump="0">Restart experience ↑</button>
+        <span>© 2026 · Original portfolio implementation</span>
+      </footer>
+    </section>
+  </main>
+
+  <dialog class="case-modal" id="caseModal">
+    <button class="case-modal__close" id="caseClose" type="button" aria-label="Close case study">Close ×</button>
+    <div class="case-modal__visual" id="caseVisual" data-theme="profile" aria-hidden="true">
+      <div class="case-grid"></div><div class="orbit orbit--one"></div><div class="orbit orbit--two"></div><div class="scan-line"></div>
+      <div class="terminal-lines"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="case-core"><span>JV</span></div>
+    </div>
+    <div class="case-modal__content">
+      <p class="case-modal__kicker" id="caseKicker">Profile</p>
+      <h2 id="caseTitle">Engineering with clarity.</h2>
+      <p class="case-modal__summary" id="caseSummary"></p>
+      <div class="case-modal__facts" id="caseFacts"></div>
+      <div class="case-modal__actions" id="caseActions"></div>
+    </div>
+  </dialog>
+
+  <div class="cursor" id="cursor" aria-hidden="true"><span></span><b></b></div>
+  <script src="app.js"></script>
+</body>
+</html>
