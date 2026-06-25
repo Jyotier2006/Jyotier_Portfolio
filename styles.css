@@ -139,12 +139,70 @@ a:focus-visible,button:focus-visible{outline:1px solid currentColor;outline-offs
 .contact-email::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,#4ade80,#2c756d,transparent);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,1,.36,1)}
 .contact-email:hover::after{transform:scaleX(1)}
 
+/* ── text-wrap balance on all major headings (prevents orphan words) ──────── */
+h1,h2,h3,.scene-title,.body-intro>h2,.contact h2,.section-heading h2,.leadership h2,.case-modal__content h2{text-wrap:balance}
+
 /* ── Responsive additions ────────────────────────────────────────────────── */
 @media (max-width:900px){
+  /* Scene text */
+  .scene-title{font-size:clamp(26px,7vw,42px);line-height:1.15}
+  .scene-note{font-size:10px}
+
+  /* Body intro */
+  .body-intro>h2{font-size:clamp(34px,9.5vw,58px)}
+
+  /* Section headings */
+  .section-heading h2{font-size:clamp(28px,7.5vw,52px)}
+
+  /* Work rows */
+  .work-row h3{font-size:clamp(20px,5.5vw,28px)}
+
+  /* Awards */
+  .awards__grid h3{font-size:clamp(24px,5vw,35px)}
+
+  /* Leadership */
+  .leadership h2{font-size:clamp(28px,7vw,52px)}
+
+  /* Contact */
+  .contact h2{font-size:clamp(36px,10.5vw,64px)}
+  .contact-email{font-size:clamp(14px,4vw,18px)}
+
+  /* Contact cards: 2 columns but with tighter padding */
   .contact-cards{grid-template-columns:1fr 1fr;margin-top:50px}
+  .contact-card{padding:24px 20px}
+  .contact-card h4{font-size:clamp(17px,4vw,24px)}
+  .contact-card p{font-size:10px}
+  .contact-card .arrow{margin-top:18px}
+
+  /* Profile panels */
   .timeline{display:none}
   .panel-skills{display:none}
+
+  /* Numbers */
+  .numbers strong{font-size:clamp(36px,8vw,56px)}
 }
-@media (max-width:560px){
+
+@media (max-width:640px){
+  /* Contact cards go single column earlier */
   .contact-cards{grid-template-columns:1fr}
+  .contact-card{padding:28px 24px}
+  .contact-card h4{font-size:22px}
+
+  /* Scene title smaller still */
+  .scene-title{font-size:clamp(24px,7vw,36px)}
+
+  /* Body intro */
+  .body-intro>h2{font-size:clamp(30px,8.5vw,48px)}
+
+  /* Contact */
+  .contact h2{font-size:clamp(32px,10vw,54px)}
+}
+
+@media (max-width:400px){
+  /* Very small phones */
+  .scene-title{font-size:clamp(22px,7vw,32px)}
+  .portfolio-body{padding:80px 18px 0}
+  .contact-card{padding:24px 18px}
+  .work-row h3{font-size:20px}
+  .contact h2{font-size:clamp(28px,9.5vw,44px)}
 }
